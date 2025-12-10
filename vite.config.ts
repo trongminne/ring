@@ -6,23 +6,24 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
 
   return {
-    base: "/ring/",   // ⭐ Thêm dòng này để GitHub Pages load đúng file static
+    // ⭐ Bắt buộc khi deploy Vite lên GitHub Pages theo repo /ringsdas
+    base: "/ring/",
 
     server: {
       port: 3000,
-      host: '0.0.0.0',
+      host: "0.0.0.0",
     },
 
     plugins: [react()],
 
     define: {
-      'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),
+      "process.env.API_KEY": JSON.stringify(env.GEMINI_API_KEY),
+      "process.env.GEMINI_API_KEY": JSON.stringify(env.GEMINI_API_KEY),
     },
 
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        "@": path.resolve(__dirname, "."),
       },
     },
   };
